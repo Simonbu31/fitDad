@@ -9,3 +9,8 @@ export const SUPABASE_ANON_KEY =
 // deep-link handling back into the native app (removed along with magic
 // links), so the reset step always happens in the browser.
 export const PUBLIC_APP_URL = 'https://simonbu31.github.io/fitDad/'
+
+// PostHog project API key (starts with `phc_`) — public by design, like the
+// Supabase anon key. Leave empty to disable analytics entirely.
+export const POSTHOG_KEY = 'phc_wsyDBQDfgDWUZ95cCAKMqPnhKDmKrPh39FMN4xvVue2D'
+export const POSTHOG_HOST = 'https://eu.i.posthog.com'

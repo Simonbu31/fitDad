@@ -11,6 +11,7 @@ import { fetchFinishedWorkouts, fetchNotifyTopic, saveWorkout, type SetToSave } 
 import { computeAllTimeBests, computeLastPerformance, type BestSet } from '../lib/stats'
 import { loadDraft, saveDraft, clearDraft, type WorkoutMode } from '../lib/draft'
 import { sendNotification, cancelScheduledNotification } from '../lib/notify'
+import { track } from '../lib/analytics'
 import Stepper from '../components/Stepper'
 import RestTimer from '../components/RestTimer'
 import PrCelebration from '../components/PrCelebration'
@@ -256,6 +257,7 @@ export default function Workout({ userId, onExit, onFinish }: WorkoutProps) {
     try {
       await saveWorkout(startedAt, sets)
       const prCount = sets.filter((s) => s.is_pr).length
+      track('workout_completed', { mode, sets: sets.length, prs: prCount })
       sendNotification(
         notifyTopic,
         '✅ Workout logged',
