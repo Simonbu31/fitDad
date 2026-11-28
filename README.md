@@ -105,3 +105,12 @@ more users beyond just family:
   Store Connect (standard HTTPS encryption, not France-specific — same
   answer as the 1.0 (3) submission), attached the build to a new 1.2
   version, added release notes, and submitted for App Review.
+- **2026-11-28** — Built and uploaded 1.2.1 (6), a keyword-only update with
+  the same app code as 1.2. It carries the new App Store metadata from the
+  Astro keyword research (gym log, rest timer, superset, rep/PR tracker),
+  documented in `APP_STORE_LISTING.md`. `MARKETING_VERSION` is 1.2.1, so 1.3
+  stays free for the Push/Pull/Legs update (now planned as build 7). The
+  App Review password moved out of the repo into the git-ignored
+  `REVIEW_CREDENTIALS.local.md`. The command-line upload
+  (`xcodebuild -exportArchive`) failed with an "App Store Connect
+  Credentials Error", so the build went up through the Xcode Organizer.

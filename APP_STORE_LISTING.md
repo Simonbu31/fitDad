@@ -2,11 +2,43 @@
 
 Paste these into the corresponding fields when setting up the app record.
 
-## App name
-Fit Dad
+## App name, subtitle & keywords (ASO update 2026-11-27)
 
-## Subtitle (30 chars max)
-Simple workout tracker
+Based on Astro keyword research (popularity / difficulty in brackets).
+Keywords only target features the app really has: gym log, rest timer,
+superset mode, rep/set logging, PR detection, progress charts. No words
+are repeated across title, subtitle and keyword field — Apple combines
+them automatically (e.g. "gym" + "timer" → "gym timer").
+
+### English (U.S.) — US store
+- **App name (30 max):** `FitDad: Gym Log & Rest Timer` (28)
+- **Subtitle (30 max):** `Superset, Rep & PR Tracker` (26)
+- **Keywords (100 max):**
+  `dad,set,progress,lift,workout,journal,bench,press,beginner,strength,weights,plan,father,muscle` (94)
+
+Main targets: superset (31/7), rest timer (21/13), bench press (19/19),
+pr tracker (9/9), set tracker (20/36), rep tracker (27/40),
+progress tracker (32/41), lift tracker (24/41), gym log (39/44),
+workout journal (31/48), dad (37/39).
+
+### German — DE store
+- **App name (30 max):** `FitDad: Gym Log & Pausentimer` (29)
+- **Subtitle (30 max):** `Trainingstagebuch & Superset` (28)
+- **Keywords (100 max):**
+  `tagebuch,timer,tracker,krafttraining,anfänger,papa,vater,fitnessstudio,trainingsplan,rekord` (91)
+
+Main targets: superset (24/21), gym log (35/47), gym timer (27/50),
+trainingstagebuch (40/56), gym tagebuch (25/56), papa (37/39).
+
+### English (U.K.) — also indexed by the DE store
+Use the same name, subtitle and keywords as English (U.S.). This adds
+extra German-store coverage for e.g. strength training (24/57) and
+gym workout (38/63) without using up the German fields.
+
+### Previous values (for reference)
+- App name: `FitDad: become a fit dad now!`
+- Subtitle: `Simple workout tracker`
+- Keywords: `workout,gym,strength,training,tracker,fitness,exercise,reps,sets,progress`
 
 ## Category
 Primary: Health & Fitness
@@ -25,9 +57,6 @@ someone just starting out at the gym, not a power user.
 
 No clutter, no ads, no subscriptions — just a clean way to see yourself get
 stronger week over week.
-
-## Keywords (100 chars max, comma-separated, no spaces after commas)
-workout,gym,strength,training,tracker,fitness,exercise,reps,sets,progress
 
 ## Support URL
 https://github.com/Simonbu31/fitDad/issues
@@ -66,7 +95,7 @@ Sign-in uses a plain email + password account. Please use this test
 account:
 
 Email: burkhardt.simon+applereview@gmx.de
-Password: SaAHBdEb408Xvz9RWK9s
+Password: (see REVIEW_CREDENTIALS.local.md — local only, git-ignored)
 
 This account starts with no data. Feel free to tap "Start Workout" to try
 the full flow: warm-up checklist → log a few sets → rest timer → finish

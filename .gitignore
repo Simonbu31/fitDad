@@ -1,0 +1,4 @@
+# Private notes — never commit this file
+
+# Keep secrets that must not be in the public repo here (see .gitignore).
+REVIEW_CREDENTIALS.local.md
