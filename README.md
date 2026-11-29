@@ -160,3 +160,12 @@ more users beyond just family:
 
   Push/Pull/Legs moves to 1.3 (8). Until 1.2.2 is live, the web app works
   as a stand-in with the same login.
+- **2026-11-29** — Uploaded 1.2.2 (7) through the Xcode Organizer. The CLI
+  `-exportArchive` upload failed again with "App Store Connect Credentials
+  Error". Export compliance is now answered as **"None of the algorithms
+  mentioned above"**: the app only uses the HTTPS that iOS itself provides,
+  which is exempt. Earlier builds answered "standard algorithms" + "not
+  distributed in France", but the app *is* available in France, so that
+  answer was inaccurate. Release notes were set for en-US, de-DE and en-GB,
+  and the stale 5.2.5 paragraph in the review notes was replaced. Submitted
+  for App Review with automatic release, no expedited review requested.
