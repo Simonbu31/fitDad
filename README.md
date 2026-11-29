@@ -50,6 +50,30 @@ npm run deploy
 This builds the app and pushes `dist/` to the `gh-pages` branch, which
 GitHub Pages serves from.
 
+### iOS build — read before every archive
+
+```bash
+cd app
+npm run ios        # build:ios → cap sync → verify:ios → opens Xcode
+```
+
+> ⚠️ **Never run `npm run build` + `npx cap sync` for iOS.** `npm run build`
+> is the *web* build: it prefixes every asset with `/fitDad/` (the GitHub
+> Pages path). Inside the native app that path doesn't exist, the app can't
+> load its own JavaScript, and it opens to a **completely white screen**.
+> That's exactly how 1.2.1 (6) shipped broken (see history below).
+> `npm run ios` / `npm run sync:ios` always use `build:ios` and end with
+> `verify:ios`, which fails loudly if `/fitDad/` paths ended up in the iOS
+> bundle.
+
+Before uploading a build:
+1. `npm run sync:ios` passes (the ✔ line from `verify:ios`).
+2. Run the app once in the Simulator from Xcode and check that the login
+   screen actually appears, **even for a "metadata-only" release**. Every
+   upload ships whatever is in `ios/App/App/public` at that moment.
+3. Bump `CURRENT_PROJECT_VERSION`, and `MARKETING_VERSION` too if the
+   current version has already been released.
+
 ## The plan
 
 `Papas Drei Monate Transformation.pdf` is the original training plan this
@@ -114,3 +138,25 @@ more users beyond just family:
   `REVIEW_CREDENTIALS.local.md`. The command-line upload
   (`xcodebuild -exportArchive`) failed with an "App Store Connect
   Credentials Error", so the build went up through the Xcode Organizer.
+- **2026-11-29** — ⚠️ **Incident: 1.2.1 (6) opened to a white screen.** Right
+  after the App Store update, the app showed only a blank white screen on
+  launch. **Cause:** the iOS bundle for 1.2.1 was made with the web build
+  (`npm run build`) instead of `npm run build:ios` before `cap sync`. Its
+  `index.html` loaded `/fitDad/assets/index-….js`, which only exists on
+  GitHub Pages, so the native app never loaded its JavaScript. **Why it got
+  through:**
+  - Nothing checked the bundle.
+  - The release was "keyword-only", so nobody launched it before upload.
+  - The in-app crash screen only caught JS errors, not a missing script
+    file, so even that stayed silent.
+  - App Review apparently didn't catch it either.
+
+  **Fix:** 1.2.2 (7), built from the 1.2.1 code (no PostHog yet) with
+  `build:ios`, and verified in the Simulator. **Safeguards added:**
+  - `verify:ios` fails the build on `/fitDad/` paths.
+  - `npm run ios` / `sync:ios` always run the correct build plus that check.
+  - The crash screen now also reports assets that fail to load.
+  - The "iOS build" checklist above.
+
+  Push/Pull/Legs moves to 1.3 (8). Until 1.2.2 is live, the web app works
+  as a stand-in with the same login.
