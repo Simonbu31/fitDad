@@ -4,8 +4,16 @@ import { PUBLIC_APP_URL } from '../lib/config'
 
 type Mode = 'signin' | 'signup' | 'forgot'
 
-export default function Login() {
-  const [mode, setMode] = useState<Mode>('signin')
+type LoginProps = {
+  initialMode?: Mode
+  /** Replaces the default "Create your account" line in sign-up mode. */
+  signupSubtitle?: string
+  /** Shows a "← Back" link (e.g. back to the onboarding). */
+  onBack?: () => void
+}
+
+export default function Login({ initialMode = 'signin', signupSubtitle, onBack }: LoginProps) {
+  const [mode, setMode] = useState<Mode>(initialMode)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [sending, setSending] = useState(false)
@@ -47,10 +55,15 @@ export default function Login() {
   return (
     <div className="min-h-dvh bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 flex items-center justify-center px-6">
       <div className="max-w-sm w-full text-center">
+        {onBack && (
+          <button type="button" onClick={onBack} className="text-neutral-400 block mb-6">
+            ← Back
+          </button>
+        )}
         <h1 className="text-3xl font-bold tracking-tight mb-2">Fit Dad</h1>
         <p className="text-neutral-500 dark:text-neutral-400 mb-8">
           {mode === 'signin' && 'Sign in to track your workouts'}
-          {mode === 'signup' && 'Create your account'}
+          {mode === 'signup' && (signupSubtitle ?? 'Create your account')}
           {mode === 'forgot' && 'Reset your password'}
         </p>
 
