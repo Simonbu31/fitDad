@@ -169,3 +169,17 @@ more users beyond just family:
   answer was inaccurate. Release notes were set for en-US, de-DE and en-GB,
   and the stale 5.2.5 paragraph in the review notes was replaced. Submitted
   for App Review with automatic release, no expedited review requested.
+- **2026-12-07** — Paywall + onboarding (branch `feature/paywall-onboarding`)
+  built as **1.2.3 (8)** and uploaded through the Xcode Organizer (CLI upload
+  still fails with the credentials error). Push/Pull/Legs therefore needs
+  build 9 or later. Set up for it: App Store Connect subscription group
+  "Fit Dad Premium" with `com.simonburkhardt.fitdad.premium.monthly`
+  (€4.99/month, 1 week free) and non-consumable
+  `com.simonburkhardt.fitdad.premium.lifetime` (€49.99); RevenueCat project
+  "Fit Dad" with entitlement `premium` and offering `default`
+  (Monthly + Lifetime); Supabase table `grandfathered_users` (existing users,
+  minus the review account, keep the app free). Export compliance: "None of
+  the algorithms mentioned above". Build 8 goes to the internal TestFlight
+  group "Team" only. Still open before release: review screenshots for both
+  products, App Privacy label + privacy policy (onboarding now asks age,
+  height, weight), re-run the grandfather insert.
